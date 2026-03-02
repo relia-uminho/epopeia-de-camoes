@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Pirata+One&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Parchment Theme Palette - Warm, Paper-like */
+  --background: 36 29% 88%;      /* #F0EAD6 - Eggshell / Parchment */
+  --foreground: 24 40% 15%;      /* #35261A - Dark Brown Ink */
+  
+  --primary: 24 57% 35%;         /* #8C5629 - Leather Brown */
+  --primary-foreground: 36 60% 95%; 
+
+  --secondary: 35 20% 75%;       /* #CEC7B9 - Aged Paper Darker */
+  --secondary-foreground: 24 40% 15%;
+
+  --muted: 35 15% 80%;           /* #D6D1C7 */
+  --muted-foreground: 24 20% 40%; /* Faded Ink */
+
+  --accent: 355 43% 45%;         /* #A4414D - Red Wax Seal / Blood */
+  --accent-foreground: 36 60% 95%;
+
+  --destructive: 0 50% 40%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 24 30% 70%;
+  --input: 24 30% 70%;
+  --ring: 24 57% 35%;
+
+  --radius: 0.2rem;
+  
+  /* Custom Fonts */
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Crimson Text', serif;
+  --font-narrative: 'Crimson Text', serif;
+  --font-accent: 'Pirata One', system-ui;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-primary;
+  }
+  .font-display { font-family: var(--font-display); }
+  .font-narrative { font-family: var(--font-narrative); }
+  .font-accent { font-family: var(--font-accent); }
+}
+
+@layer components {
+  .parchment-border {
+    @apply border-2 border-primary/30 shadow-[0_0_15px_rgba(140,86,41,0.1)] bg-background/50 backdrop-blur-sm relative;
+  }
+  
+  /* Double border effect for that classic look */
+  .parchment-border::after {
+    content: '';
+    @apply absolute inset-[3px] border border-primary/20 pointer-events-none;
+  }
+
+  .text-shadow-sm {
+    text-shadow: 1px 1px 0px rgba(255, 245, 230, 0.5);
+  }
+  
+  .ornate-hr {
+    @apply border-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent my-6;
+  }
+
+  .hover-elevate {
+    @apply transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .active-elevate-2 {
+    @apply active:translate-y-0.5 active:shadow-inner;
+  }
+
+  .ink-blot {
+    @apply absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-500;
+    background: radial-gradient(circle at 50% 50%, #991b1b 0%, transparent 70%);
+    mix-blend-mode: multiply;
+  }
+
+  .ink-blot.active {
+    @apply opacity-40;
+    animation: ink-spread 0.8s ease-out;
+  }
+}
+
+@keyframes ink-spread {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0.4; }
+}
+
+/* Animations */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.animate-flicker {
+  animation: flicker 4s infinite;
+}

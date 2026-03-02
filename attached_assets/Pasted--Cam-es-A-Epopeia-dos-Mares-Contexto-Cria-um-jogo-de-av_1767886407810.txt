@@ -1,0 +1,49 @@
+"Camões: A Epopeia dos Mares"
+Contexto: Cria um jogo de aventura textual e gestão em Python que misture a vida de Luís Vaz de Camões com a narrativa de "Os Lusíadas".
+
+Estrutura de Variáveis:
+
+saude_camões: (0-100)
+
+energia: (0-100)
+
+inspiracao: (acumulada em eventos)
+
+gloria_literaria: (pontuação final)
+
+canto_atual: (começa em 1, vai até 10)
+
+Mecânica de Ciclo de Jogo:
+
+Fase de Dia (Simulador de Vida): Apresenta um evento aleatório da vida de Camões (Ex: "Lutar em Ceuta", "Naufrágio no Rio Mekong", "Prisão em Goa"). O jogador escolhe uma ação que afeta Saúde, Energia ou ganha Inspiração.
+
+Fase de Noite (Escrita da Obra): Para avançar para o próximo Canto, o jogador deve escolher a continuação correta da obra entre 3 opções de resumos.
+
+Se acertar: O jogo entra num mini-segmento de "Ação Narrativa" (Vasco da Gama vs Baco) onde o sucesso depende do "Favor dos Deuses" (calculado pela Energia/Inspiração).
+
+Se errar: O ecrã exibe "Mancha de Tinta!". Perde 15 de Energia. Pode tentar de novo, mas se a Energia chegar a 0, ele deve descansar e perde um turno.
+
+Fase Épica (Combate Naval/Estratégia): Descrições curtas de batalhas navais onde o jogador decide entre "Atacar (Marte)", "Recuar/Reparar (Vénus)" ou "Persuadir (Eloquência)".
+
+Base de Dados para o Puzzle de Escrita (Dicionário):
+
+Canto I: O Concílio dos Deuses e a chegada a Moçambique.
+
+Canto III: A história de Portugal contada ao Rei de Melinde (Inês de Castro).
+
+Canto V: A passagem pelo Cabo e o confronto com o Gigante Adamastor.
+
+Canto IX: A recompensa na Ilha dos Amores.
+
+(Cria distratores misturando estes resumos fora de ordem).
+
+Interface Visual (Texto):
+
+Usa molduras em ASCII art para simular pergaminhos.
+
+Usa cores no terminal (se possível) para distinguir as "Manchas de Tinta" (vermelho) da "Glória" (dourado/amarelo).
+
+Objetivo Final: O jogo termina quando o canto_atual == 10. Exibe um resumo da Glória Literária alcançada e se Camões sobreviveu para ver a obra publicada.
+
+Exemplo de Código Base (Snippet para começares no Replit)
+Se fores escrever o código manualmente, podes começar com esta estrutura:
